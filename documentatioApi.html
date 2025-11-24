@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Energy Canarias Documentation 1.0.0</title>
+    <style>
+        /* Basic styles mimicking the standard Sphinx 'Alabaster' theme */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+        }
+        
+        /* Sidebar */
+        .sphinxsidebar {
+            width: 230px;
+            padding: 20px;
+            background-color: #f8f8f8;
+            border-right: 1px solid #ddd;
+            font-size: 0.9em;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+        
+        .sphinxsidebar h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .sphinxsidebar ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .sphinxsidebar li {
+            margin-bottom: 5px;
+        }
+        
+        .sphinxsidebar a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+
+        .sphinxsidebar input {
+            width: 100%;
+            padding: 5px;
+            margin-top: 10px;
+        }
+
+        /* Main Content */
+        .document {
+            flex-grow: 1;
+            padding: 30px 50px;
+        }
+
+        h1 { color: #2c3e50; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        h2 { color: #2c3e50; margin-top: 40px; }
+        
+        /* Simulated Python code styles */
+        .py-function, .py-class {
+            background-color: #fcfcfc;
+            border: 1px solid #e1e4e5;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-left: 3px solid #2980b9;
+        }
+
+        .sig-name { font-weight: bold; color: #333; font-family: monospace; font-size: 1.1em; }
+        .sig-param { color: #2980b9; font-style: italic; }
+        
+        .docstring {
+            margin-top: 10px;
+            padding-left: 20px;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .field-list {
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        
+        .field-name { font-weight: bold; color: #006699; }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.8em;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sphinxsidebar">
+        <h3>Smart Energy Canarias</h3>
+        <p>Version 1.0.0</p>
+        
+        <h4>Contents</h4>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#module-api">API Module (Backend)</a></li>
+            <li><a href="#module-ai">AI Module (Forecasting)</a></li>
+        </ul>
+
+        <h4>Quick Search</h4>
+        <input type="text" placeholder="Search docs...">
+    </div>
+
+    <div class="document">
+        <h1>Smart Energy Canarias Documentation</h1>
+        <p>Welcome to the API technical reference. This documentation is automatically generated from the source code using Sphinx.</p>
+
+        <h2 id="module-api">Module: backend.api</h2>
+        <p>Core functions for user management and sensor data retrieval.</p>
+
+        <div class="py-function">
+            <span class="sig-name">get_user_forecast</span>(<span class="sig-param">user_id: str</span>, <span class="sig-param">days: int = 7</span>) &rarr; dict
+            <div class="docstring">
+                <p>Requests the energy consumption forecast for a specific user based on historical data.</p>
+                <div class="field-list">
+                    <span class="field-name">Parameters:</span>
+                    <ul>
+                        <li><strong>user_id</strong> (<em>str</em>) -- The unique user identifier (e.g., 'usr_123').</li>
+                        <li><strong>days</strong> (<em>int</em>) -- Number of days to predict. Defaults to 7.</li>
+                    </ul>
+                    <span class="field-name">Returns:</span>
+                    <ul>
+                        <li><strong>dict</strong> -- A JSON object containing hourly predictions.</li>
+                    </ul>
+                    <span class="field-name">Raises:</span>
+                    <ul>
+                        <li><strong>UserNotFoundError</strong> -- If the user does not exist in the database.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="module-ai">Module: ai.models.tensorflow</h2>
+        <p>Deep Learning models for anomaly detection and demand forecasting.</p>
+
+        <div class="py-class">
+            <span class="sig-name">class EnergyPredictor</span>(<span class="sig-param">model_path: str</span>)
+            <div class="docstring">
+                <p>Main class that wraps the TensorFlow LSTM model to perform real-time inferences.</p>
+                
+                <br>
+                <span class="sig-name">load_weights</span>()
+                <div class="docstring">
+                    Loads pre-trained weights from disk. This must be called before running predictions.
+                </div>
+
+                <br>
+                <span class="sig-name">detect_anomaly</span>(<span class="sig-param">current_usage: float</span>) &rarr; bool
+                <div class="docstring">
+                    Analyzes if the current energy usage deviates more than 20% from the expected prediction.
+                    <br>
+                    <strong>Returns:</strong> True if an anomaly (leak or unexpected spike) is detected.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2025, Smart Energy Canarias Team. | Created with <a href="#">Sphinx</a> 4.5.0.
+        </footer>
+    </div>
+
+</body>
+</html>
